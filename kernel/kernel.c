@@ -88,7 +88,6 @@ void kernel_main(void)
         OK("SMBIOS table loaded");
     }
 
-<<<<<<< HEAD
     if (hhdm_request.response == 0) {
         panic("HHDM response is NULL");
     }
@@ -97,15 +96,6 @@ void kernel_main(void)
     OK("HHDM offset loaded");
 
     if (memmap_request.response == 0) {
-=======
-    if (hhdm_request.response == 0)
-    panic("HHDM response is NULL");
-    hhdm_offset = hhdm_request.response->offset;
-    OK("HHDM offset loaded");
-
-    if (memmap_request.response == 0)
-    {
->>>>>>> origin/main
         panic("Memory map not loaded");
     }
 

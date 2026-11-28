@@ -36,3 +36,5 @@ void gdt_init(void) {
 
     gdt_load(&ptr);
 }
+
+//added because i needed a commit
