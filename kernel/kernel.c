@@ -7,6 +7,7 @@
 #include "mem/ram.h"
 #include "gdt/gdt.h"
 #include "libs/string/string.h"
+#include "idt/idt.h"
 
 volatile unsigned long test = 123;
 
@@ -35,12 +36,8 @@ volatile struct limine_memmap_request memmap_request = {
 };
 
 __attribute__((used, section(".limine_requests")))
-<<<<<<< HEAD
-volatile struct limine_hhdm_request hhdm_request = {
-=======
 volatile struct limine_hhdm_request hhdm_request =
 {
->>>>>>> origin/main
     .id = LIMINE_HHDM_REQUEST_ID,
     .revision = 0,
     .response = 0
@@ -110,7 +107,9 @@ void kernel_main(void)
     }
     if (init_vmm() != 0)
     panic("VMM initialization failed");
-    
+    idt_init();
+    OK("IDT initialized");
+    __asm__ volatile ("ud2");
     while (1) {
         asm volatile("hlt");
     }

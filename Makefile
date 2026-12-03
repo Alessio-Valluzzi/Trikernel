@@ -85,11 +85,7 @@ run: $(ISO)
 	rm -f OVMF_VARS.4m.fd
 	cp /usr/share/edk2/x64/OVMF_VARS.4m.fd .
 	python3 tool/smbios.py
-<<<<<<< HEAD
 	qemu-system-x86_64 -no-reboot -no-shutdown -d int,cpu_reset -D qemu.log \
-=======
-	qemu-system-x86_64 -d in_asm -D qemu.log \
->>>>>>> origin/main
 		-machine pc \
 		-m 128m \
 		-drive if=pflash,format=raw,readonly=on,file=/usr/share/edk2/x64/OVMF_CODE.4m.fd \

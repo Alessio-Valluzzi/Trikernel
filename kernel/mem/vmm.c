@@ -1,46 +1,11 @@
 
 #include "vmm.h"
 
-<<<<<<< HEAD
 uint64_t read_cr3(void)
 {
     uint64_t value;
     asm volatile("mov %%cr3, %0" : "=r"(value));
     return value;
-=======
-uint64_t *pml4_table;
-uint64_t  pml4_phys;
-
-#define PRESENT (1ULL << 0)
-#define WRITE   (1ULL << 1)
-
-void init_vmm()
-{   
-    uint64_t page = alloc_page();
-    
-
-    if(page == 0)
-    {   
-        panic("Failed to allocate page for PML4 table");
-        return;
-    }
-
-    pml4_phys = alloc_page();
-    
-    if(pml4_phys == 0)
-    {   
-        panic("Failed to allocate page for PML4 physical address");
-        return;
-    }
-    
-    pml4_table = (uint64_t *)page;
-
-
-    clear_page(page);
-
-
-
->>>>>>> origin/main
 }
 
 uint64_t read_cr0(void)
